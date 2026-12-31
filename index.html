@@ -674,6 +674,103 @@ footer::before{opacity:1;
 }
 @media(hover:none){.show-card .overlay{opacity:1;transform:none}}
 
+
+/* ===== V10: headline anti-hilang, kartu visual penuh, glow pekat,
+   blob organik, rumput foreground rapat, kamera dolly kontinu,
+   footer portal ===== */
+/* AKAR CACAT V9: .reveal-line>span default translateY(115%) di dalam
+   overflow:hidden, hanya dibuka kelas .in; GSAP fromTo yPercent:110
+   menimpa inline transform dan berebut dengan transisi CSS, sehingga
+   headline bisa nyangkut tak terlihat. V10: default TERLIHAT
+   (opacity 1, transform none); animasi masuk murni CSS keyframes
+   saat .in, selesai <1 detik; tanpa JS/IO/GSAP pun headline tampil. */
+.chapter h1,.chapter h2.display{opacity:1;visibility:visible;position:relative;z-index:2;
+  font-size:clamp(46px,9vw,158px)}
+.reveal-line{overflow:hidden}
+.reveal-line>span{transform:none;opacity:1;transition:none;will-change:transform,opacity}
+.chapter.in .reveal-line>span{animation:lineUpV10 .78s cubic-bezier(.16,1,.3,1) both}
+.chapter.in .reveal-line:nth-child(2)>span{animation-delay:.08s}
+.chapter.in .reveal-line:nth-child(3)>span{animation-delay:.16s}
+@keyframes lineUpV10{from{transform:translateY(58%);opacity:0}to{transform:translateY(0);opacity:1}}
+body.no-motion .chapter.in .reveal-line>span{animation:none}
+@media(prefers-reduced-motion:reduce){.chapter.in .reveal-line>span{animation:none}}
+@media(max-width:700px){.chapter h1,.chapter h2.display{font-size:clamp(42px,13vw,62px)}}
+@media(max-width:430px){.chapter h1,.chapter h2.display{font-size:clamp(38px,12vw,48px)}}
+
+/* kartu sorotan VISUAL PENUH: imagery memenuhi kartu, judul besar
+   di atas imagery, meta mono, overlay data teknis saat hover */
+.showcase{align-items:start}
+.show-card{display:block;position:relative;overflow:hidden;isolation:isolate;
+  min-height:470px;padding:0;border-radius:28px;color:#fff;
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 34px 70px -30px rgba(59,20,112,.75)}
+.show-card:nth-child(2){margin-top:72px}
+.show-card:nth-child(3){margin-top:-36px}
+.show-card:nth-child(4){margin-top:36px}
+.show-card .bg{position:absolute;inset:0;height:auto;border-radius:0;z-index:0;
+  transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.show-card:hover .bg,.show-card:focus-visible .bg{transform:scale(1.07)}
+.show-card .bg::before{inset:-14%;
+  background:
+   radial-gradient(48% 40% at 76% 16%,rgba(255,255,255,.9),rgba(255,255,255,0) 62%),
+   radial-gradient(66% 56% at 16% 88%,rgba(240,171,252,.75),rgba(240,171,252,0) 66%),
+   linear-gradient(115deg,transparent 40%,rgba(255,255,255,.34) 50%,transparent 60%)}
+.show-card .bg::after{opacity:.5}
+.show-card .art{right:-16%;top:-10%;bottom:auto;width:88%}
+.show-card::before{position:absolute;z-index:2;top:20px;left:24px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:rgba(255,255,255,.92);
+  text-shadow:0 2px 14px rgba(30,16,51,.7)}
+.sc1::before{content:"( 01 )"}.sc2::before{content:"( 02 )"}
+.sc3::before{content:"( 03 )"}.sc4::before{content:"( 04 )"}
+.show-card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(22,10,46,.18) 0%,transparent 34%,
+   transparent 46%,rgba(22,10,46,.55) 72%,rgba(22,10,46,.88) 100%)}
+.show-card .tags{position:absolute;z-index:2;left:26px;right:26px;bottom:118px;margin:0;
+  color:rgba(245,208,254,.95);opacity:1;text-shadow:0 2px 16px rgba(22,10,46,.8)}
+.show-card h3{position:absolute;z-index:2;left:26px;right:26px;bottom:30px;margin:0;
+  color:#fff;font-size:clamp(34px,4vw,54px);line-height:1.04;max-width:11ch;
+  text-shadow:0 3px 30px rgba(22,10,46,.75)}
+.show-card .overlay{position:absolute;z-index:3;top:18px;right:18px;left:auto;bottom:auto;
+  margin:0;max-width:min(320px,82%);padding:14px 16px;border-radius:16px;
+  background:rgba(22,10,46,.66);border:1px solid rgba(245,208,254,.4);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  color:#f5d0fe;line-height:1.85;opacity:0;transform:translateY(-8px);
+  transition:opacity .35s,transform .35s}
+.show-card:hover .overlay,.show-card:focus-visible .overlay{opacity:1;transform:none}
+@media(max-width:820px){
+  .show-card{min-height:420px;margin-top:0!important}
+  .show-card .bg{height:auto}
+  .show-card h3{font-size:36px;left:22px;right:22px}
+  .show-card .tags{left:22px;right:22px;bottom:112px}
+}
+@media(max-width:430px){
+  .show-card{min-height:380px}
+  .show-card h3{font-size:31px;bottom:24px}
+  .show-card .tags{bottom:100px;font-size:10px}
+  .show-card .overlay{font-size:10px;top:14px;right:14px}
+}
+@media(hover:none){.show-card .overlay{opacity:1;transform:none}}
+
+/* glow fallback blob: lebih pekat ungu-pink */
+.cursor-glow i{filter:blur(10px);
+  background:radial-gradient(circle,rgba(240,171,252,.78) 0%,rgba(217,70,239,.58) 28%,
+   rgba(168,85,247,.42) 50%,rgba(124,58,237,.2) 68%,rgba(109,40,201,0) 80%)}
+
+/* footer portal imersif: adegan membuka penuh, headline raksasa,
+   vignette portal, tombol panah lingkaran besar */
+.next-reveal{min-height:132vh}
+.next-sticky{height:100svh}
+.next-sticky::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(72% 62% at 50% 46%,transparent 52%,rgba(30,16,51,.42) 100%),
+   linear-gradient(180deg,rgba(30,16,51,.34),transparent 26%,transparent 68%,rgba(30,16,51,.5))}
+.next-reveal .next-text{position:relative;z-index:2}
+.next-reveal .next-text b{font-size:clamp(58px,10.5vw,176px);line-height:.98;
+  text-shadow:0 4px 60px rgba(30,16,51,.8)}
+.next-arrow{width:78px;height:78px;font-size:30px;bottom:52px;
+  transition:transform .35s,background .35s}
+.next-arrow:hover{transform:translateY(-6px) scale(1.06);background:rgba(109,40,201,.55)}
+@media(max-width:560px){.next-arrow{width:62px;height:62px;font-size:24px;bottom:96px}}
+
 </style>
 <noscript><style>#preloader{display:none}body.locked{overflow:auto}.reveal-line>span{transform:none}.reveal-up{opacity:1;transform:none}</style></noscript>
 </head>
@@ -1210,16 +1307,20 @@ function dir3(){var u=rng()*2-1,th=rng()*Math.PI*2,s=Math.sqrt(1-u*u);
   return [s*Math.cos(th),u,s*Math.sin(th)];}
 function shapePoint(kind){
   var d=dir3(),x,y,z;
-  if(kind===0){ /* telur/orb */
-    var r=1.45*(0.76+0.32*rng());x=d[0]*r;z=d[2]*r;y=d[1]*r*1.28+Math.max(0,d[1])*0.18;
+  if(kind===0){ /* blob organik: permukaan bergelombang, inti rapat */
+    var wob=1+0.15*Math.sin(d[0]*4.1+d[1]*3.3)+0.11*Math.cos(d[2]*5.2-d[1]*2.7)
+             +0.07*Math.sin((d[0]+d[2])*7.3);
+    var r=1.52*(0.80+0.26*rng())*wob;
+    x=d[0]*r;z=d[2]*r;y=d[1]*r*1.14+Math.max(0,d[1])*0.12;
   }else if(kind===1){ /* kubus permukaan */
     var f=Math.floor(rng()*6),a=rng()*2-1,b=rng()*2-1,s=1.22;
     if(f===0){x=s;y=a*s;z=b*s;}else if(f===1){x=-s;y=a*s;z=b*s;}
     else if(f===2){x=a*s;y=s;z=b*s;}else if(f===3){x=a*s;y=-s;z=b*s;}
     else if(f===4){x=a*s;y=b*s;z=s;}else{x=a*s;y=b*s;z=-s;}
     var j=0.92+0.16*rng();x*=j;y*=j;z*=j;
-  }else if(kind===2){ /* bola */
-    var r2=1.68*(0.78+0.28*rng());x=d[0]*r2;y=d[1]*r2;z=d[2]*r2;
+  }else if(kind===2){ /* bola blob rapat */
+    var wob2=1+0.10*Math.sin(d[1]*5.1+d[2]*3.7)+0.08*Math.cos(d[0]*6.3-d[1]*2.9);
+    var r2=1.70*(0.84+0.22*rng())*wob2;x=d[0]*r2;y=d[1]*r2;z=d[2]*r2;
   }else if(kind===3){ /* hati parametrik */
     var t=rng()*Math.PI*2,fill=Math.sqrt(rng());
     var hx=16*Math.pow(Math.sin(t),3);
@@ -1273,18 +1374,18 @@ var pMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,
    " vec3 p0=pick(seg);vec3 p1=pick(seg+1.0);",
    " vec3 p=mix(p0,p1,local);",
    /* swirl tegak lurus arah gerak: orbit sumbu Y saat transit */
-   " float sw=sin(local*3.14159)*(0.35+aSeed*0.75);",
+   " float sw=sin(local*3.14159)*(0.25+aSeed*0.55);",
    " float ca=cos(sw),sa=sin(sw);",
    " p.xz=mat2(ca,-sa,sa,ca)*p.xz;",
    " p.y+=sin(local*3.14159)*(aSeed-0.5)*0.55;",
    /* idle shimmer */
-   " p+=0.045*vec3(sin(uTime*0.9+aSeed*40.0),cos(uTime*0.7+aSeed*31.0),sin(uTime*0.8+aSeed*23.0));",
+   " p+=0.030*vec3(sin(uTime*0.9+aSeed*40.0),cos(uTime*0.7+aSeed*31.0),sin(uTime*0.8+aSeed*23.0));",
    " vec4 wp=modelMatrix*vec4(p,1.0);",
    /* repulsion kursor falloff Gaussian */
    " vec3 dm=wp.xyz-uMouse;float d2=dot(dm,dm);",
    " wp.xyz+=normalize(dm+vec3(0.001))*exp(-d2*0.55)*0.85;",
    " vec4 mv=viewMatrix*wp;",
-   " gl_PointSize=(1.45+aSeed*1.85)*uPx*(10.0/max(1.0,-mv.z));",
+   " gl_PointSize=(1.65+aSeed*2.05)*uPx*(10.0/max(1.0,-mv.z));",
    " vRad=aRad;vSeed=aSeed;",
    " gl_Position=projectionMatrix*mv;}"].join("\n"),
   fragmentShader:[
@@ -1296,7 +1397,7 @@ var pMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,
    " vec3 edge=vec3(0.32,0.09,0.66);",
    " vec3 col=mix(core,mid,smoothstep(0.02,0.30,vRad));",
    " col=mix(col,edge,smoothstep(0.34,0.95,vRad));",
-   " gl_FragColor=vec4(col,a*0.92);}"].join("\n")});
+   " gl_FragColor=vec4(col,a*0.96);}"].join("\n")});
 var cloud=new THREE.Points(pGeo,pMat);
 cloud.position.set(0,3.55,-4);scene.add(cloud);
 
@@ -1402,9 +1503,11 @@ function buildGrass(){
   var zones=[
     /* band horizon: rapat tapi pendek, di belakang danau */
     {n:isMobile?1500:2800,x:[-14,14],z:[-8.6,-6.9],h:[0.42,0.88],w:0.042},
-    /* rumpun foreground besar jarang membingkai sudut bawah */
-    {n:isMobile?760:1400,x:[-10.5,-4.4],z:[1.6,4.6],h:[1.0,1.95],w:0.085},
-    {n:isMobile?760:1400,x:[4.4,10.5],z:[1.6,4.6],h:[1.0,1.95],w:0.085},
+    /* rumpun foreground rapat membingkai sudut bawah */
+    {n:isMobile?1100:2200,x:[-11,-3.6],z:[1.4,4.8],h:[0.9,2.2],w:0.075},
+    {n:isMobile?1100:2200,x:[3.6,11],z:[1.4,4.8],h:[0.9,2.2],w:0.075},
+    /* bingkai bawah tengah: rendah, di depan danau, tidak menutup teks */
+    {n:isMobile?520:1000,x:[-4.8,4.8],z:[3.6,5.4],h:[0.5,1.1],w:0.068},
     /* tepian samping menengah */
     {n:isMobile?600:1100,x:[-10.5,-6.2],z:[-4.5,1.4],h:[0.55,1.05],w:0.062},
     {n:isMobile?600:1100,x:[6.2,10.5],z:[-4.5,1.4],h:[0.55,1.05],w:0.062}
@@ -1424,7 +1527,7 @@ function buildGrass(){
     }
   });
   /* bilah 3 segmen tapered */
-  var seg=3,verts=[],uvs=[],indices=[];
+  var seg=4,verts=[],uvs=[],indices=[];
   for(var s2=0;s2<=seg;s2++){
     var v=s2/seg,half=0.5*(1-v*0.92);
     verts.push(-half,v,0, half,v,0);uvs.push(0,v,1,v);
@@ -1479,7 +1582,8 @@ var gMat=new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:gUniforms,
    " col=mix(col,tip,smoothstep(0.55,1.0,vY));",
    /* translucency ujung bilah: menyala saat melengkung melawan cahaya */
    " col+=vec3(0.92,0.38,0.86)*pow(vY,3.0)*(0.16+vBend*0.3);",
-   " col*=0.85+vSeed*0.35;",
+   " col=mix(col,vec3(0.91,0.47,0.97),vSeed*0.22*smoothstep(0.4,1.0,vY));",
+   " col*=0.82+vSeed*0.4;",
    " gl_FragColor=vec4(col,1.0);}"].join("\n")});
 var grass=new THREE.Mesh(buildGrass(),gMat);
 grass.frustumCulled=false;scene.add(grass);
@@ -1519,22 +1623,36 @@ dTail.rotation.z=1.9;dTail.position.set(-0.42,0.22,0);duck.add(dTail);
 duck.position.set(2.6,0.02,-1.6);duck.rotation.y=-0.6;scene.add(duck);
 
 /* ---------- Kamera spline + koreografi scroll ---------- */
+/* spline centripetal banyak titik: dolly kontinu antar-bab,
+   bukan lompat bab-per-bab */
 var camCurve=new THREE.CatmullRomCurve3([
-  new THREE.Vector3(0,2.7,11.5),
-  new THREE.Vector3(-2.4,2.25,9.4),
-  new THREE.Vector3(2.6,1.65,8.4),
-  new THREE.Vector3(-3.4,2.05,7.6),
-  new THREE.Vector3(0,3.1,10.2)]);
+  new THREE.Vector3(0,2.9,12.2),
+  new THREE.Vector3(-1.6,2.5,10.4),
+  new THREE.Vector3(-2.6,2.15,9.0),
+  new THREE.Vector3(-0.6,1.8,8.0),
+  new THREE.Vector3(1.8,1.6,7.5),
+  new THREE.Vector3(2.8,1.85,7.9),
+  new THREE.Vector3(0.8,2.2,8.6),
+  new THREE.Vector3(-2.2,2.5,9.4),
+  new THREE.Vector3(-3.2,2.7,10.0),
+  new THREE.Vector3(-1.2,3.0,10.8),
+  new THREE.Vector3(0,3.2,11.4)],false,"centripetal");
 var lookCurve=new THREE.CatmullRomCurve3([
-  new THREE.Vector3(0,2.3,-4),
-  new THREE.Vector3(0.9,2.7,-4),
-  new THREE.Vector3(-0.7,2.5,-4),
-  new THREE.Vector3(1.3,2.9,-4),
-  new THREE.Vector3(0,2.1,-4)]);
+  new THREE.Vector3(0,2.4,-4),
+  new THREE.Vector3(0.6,2.6,-4),
+  new THREE.Vector3(1.0,2.8,-4),
+  new THREE.Vector3(0.2,2.7,-4),
+  new THREE.Vector3(-0.6,2.6,-4),
+  new THREE.Vector3(-0.9,2.7,-4),
+  new THREE.Vector3(-0.2,2.85,-4),
+  new THREE.Vector3(0.8,3.0,-4),
+  new THREE.Vector3(1.3,3.0,-4),
+  new THREE.Vector3(0.6,2.6,-4),
+  new THREE.Vector3(0,2.3,-4)],false,"centripetal");
 var cloudX=[1.7,-1.7,1.7,-1.7,0];
 function lerpArr(arr,p){
   var f=p*(arr.length-1),i=Math.min(Math.floor(f),arr.length-2),t=f-i;
-  return arr[i]*(1-t)+arr[i+1]*t;
+  t=t*t*(3-2*t);return arr[i]*(1-t)+arr[i+1]*t;
 }
 
 var smoothP=0,lastT=performance.now(),mxS=0,myS=0;
@@ -1554,14 +1672,14 @@ function frame(now){
   var t=now/1000;
   var target=heroProgress();
   /* inersia berat: morph/kamera tertinggal lalu mengendap */
-  smoothP+=(target-smoothP)*(reduced?1:1-Math.exp(-dt*2.1));
+  smoothP+=(target-smoothP)*(reduced?1:1-Math.exp(-dt*1.55));
   var revealP=window.__revealP||0;
   var p=smoothP;
   /* posisi kamera spline + parallax kursor */
   mxS+=(mouse.tx-mxS)*0.045;myS+=(mouse.ty-myS)*0.045;
   var camPos=camCurve.getPoint(p),look=lookCurve.getPoint(p);
   if(revealP>0.01){ /* footer reveal: kamera kembali ke danau */
-    var fp=new THREE.Vector3(0,1.9,9.6),fl=new THREE.Vector3(0,1.5,-5);
+    var fp=new THREE.Vector3(0,1.55,8.4),fl=new THREE.Vector3(0,2.3,-5);
     camPos.lerp(fp,revealP);look.lerp(fl,revealP);
   }
   camera.position.set(camPos.x+mxS*0.55,camPos.y+myS*0.32,camPos.z);
@@ -1570,7 +1688,7 @@ function frame(now){
   var cx=lerpArr(cloudX,p);
   if(revealP>0.01)cx=cx*(1-revealP);
   cloud.position.x=cx;
-  cloud.position.y=3.85+Math.sin(t*0.5)*0.08-(revealP*0.5);
+  cloud.position.y=3.85+Math.sin(t*0.5)*0.08-(revealP*0.18);
   cloud.rotation.y=t*0.07+p*1.4;
   cloud.rotation.z=Math.sin(t*0.3)*0.04+mxS*0.05;
   pUniforms.uTime.value=t;
@@ -1751,7 +1869,7 @@ var gradProg=program("precision highp float;varying vec2 vUv;varying vec2 vL;var
 var displayProg=program("precision highp float;varying vec2 vUv;uniform sampler2D uDye;"+
  "void main(){vec3 c=texture2D(uDye,vUv).rgb;"+
  "float a=clamp(max(c.r,max(c.g,c.b)),0.0,1.0);"+
- "gl_FragColor=vec4(c,a*0.95);}");
+ "gl_FragColor=vec4(c*1.18,clamp(a*1.4,0.0,1.0)*0.98);}");
 if(!clearProg||!splatProg||!advectProg||!divProg||!pressureProg||!gradProg||!displayProg)return;
 window.__fluidOK=true;
 
@@ -1776,14 +1894,15 @@ function splat(x,y,dx,dy){
   gl.uniform1i(splatProg.u.uTarget,velocity.read.attach(0));
   gl.uniform1f(splatProg.u.uAspect,aspect);
   gl.uniform2f(splatProg.u.uPoint,x,y);
-  gl.uniform3f(splatProg.u.uColor,dx*3200,dy*3200,0);
-  gl.uniform1f(splatProg.u.uRadius,0.00055);
+  gl.uniform3f(splatProg.u.uColor,dx*5400,dy*5400,0);
+  gl.uniform1f(splatProg.u.uRadius,0.00095);
   gl.uniform2f(splatProg.u.uTexel,velocity.texelX,velocity.texelY);
   blit(splatProg,velocity.write);velocity.swap();
   gl.uniform1i(splatProg.u.uTarget,dye.read.attach(0));
-  /* dye ungu-pink pekat (multiply di lavender -> glow terfokus) */
-  gl.uniform3f(splatProg.u.uColor,0.34,0.10,0.46);
-  gl.uniform1f(splatProg.u.uRadius,0.0021);
+  /* dye ungu-pink pekat, intensitas naik mengikuti kecepatan kursor */
+  var spd=Math.min(1,Math.hypot(dx,dy)*26);
+  gl.uniform3f(splatProg.u.uColor,0.44+0.38*spd,0.10+0.10*spd,0.64+0.34*spd);
+  gl.uniform1f(splatProg.u.uRadius,0.0034);
   gl.uniform2f(splatProg.u.uTexel,dye.texelX,dye.texelY);
   blit(splatProg,dye.write);dye.swap();
 }
@@ -1841,7 +1960,7 @@ function frame(now){
   if(pointer.moved){
     pointer.moved=false;
     /* beberapa splat sepanjang jalur agar jejak memanjang saat cepat */
-    var steps=Math.min(4,1+Math.floor(Math.hypot(pointer.dx,pointer.dy)*60));
+    var steps=Math.min(7,1+Math.floor(Math.hypot(pointer.dx,pointer.dy)*90));
     for(var s=0;s<steps;s++){
       splat(pointer.x-pointer.dx*(1-s/steps),pointer.y-pointer.dy*(1-s/steps),
         pointer.dx/steps,pointer.dy/steps);
@@ -2054,12 +2173,10 @@ if(typeof gsap!=="undefined"&&typeof ScrollTrigger!=="undefined"){
     gsap.ticker.lagSmoothing(0);
   }
   if(!reduced){
-    /* headline bab masuk halus saat bab aktif */
-    gsap.utils.toArray(".chapter").forEach(function(ch){
-      gsap.fromTo(ch.querySelectorAll(".reveal-line>span"),
-        {yPercent:110},{yPercent:0,duration:1.05,ease:"power3.out",stagger:0.09,
-         scrollTrigger:{trigger:ch,start:"top 72%"}});
-    });
+    /* V10: headline TIDAK dianimasikan GSAP lagi — konflik inline
+       transform GSAP vs transisi CSS membuat headline v9 hilang.
+       Reveal headline murni CSS keyframes .chapter.in (default
+       terlihat), GSAP hanya untuk skew kartu + statement. */
     /* velocity skew kartu sorotan sebanding kecepatan scroll */
     var proxy={skew:0},skewSetter=gsap.quickSetter(".show-card","skewY","deg"),
         clampSkew=gsap.utils.clamp(-3.2,3.2);
@@ -2105,6 +2222,32 @@ if(lenis){
   setTimeout(measure,600);setTimeout(measure,1800);
 })();
 
+</script>
+
+<script>
+/* V10 safety: headline bab tidak boleh hilang. Default CSS sudah
+   terlihat; script ini hanya memastikan kelas .in terpasang untuk
+   bab yang masuk viewport (memicu animasi CSS <1 detik) walau
+   IntersectionObserver/GSAP gagal, dan membersihkan inline
+   transform sisa apa pun pada baris headline. */
+(function(){
+"use strict";
+var chapters=Array.prototype.slice.call(document.querySelectorAll(".chapter"));
+function ensure(){
+  chapters.forEach(function(c){
+    var r=c.getBoundingClientRect();
+    if(r.top<window.innerHeight*0.92&&r.bottom>0)c.classList.add("in");
+  });
+}
+document.querySelectorAll(".reveal-line>span").forEach(function(sp){
+  sp.style.transform="";sp.style.opacity="";
+});
+ensure();
+window.addEventListener("scroll",ensure,{passive:true});
+window.addEventListener("resize",ensure);
+var n=0,timer=setInterval(function(){ensure();if(++n>40)clearInterval(timer);},400);
+setTimeout(ensure,3200);
+})();
 </script>
 </body>
 </html>
