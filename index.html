@@ -771,6 +771,109 @@ body.no-motion .chapter.in .reveal-line>span{animation:none}
 .next-arrow:hover{transform:translateY(-6px) scale(1.06);background:rgba(109,40,201,.55)}
 @media(max-width:560px){.next-arrow{width:62px;height:62px;font-size:24px;bottom:96px}}
 
+
+/* ===== V11: poles kartu beda karakter, glow editorial terasa,
+   glitch halus + headline indigo langsung, gerbang suara aman,
+   kamera spring (JS) ===== */
+.show-card .card-foot{position:absolute;z-index:2;left:26px;right:26px;bottom:28px;
+  display:flex;flex-direction:column;gap:12px;pointer-events:none}
+.show-card .card-foot .tags{position:static;margin:0}
+.show-card .card-foot h3{position:static;margin:0;max-width:12ch}
+@media(max-width:820px){.show-card .card-foot{left:22px;right:22px;bottom:24px}}
+@media(max-width:430px){.show-card .card-foot{bottom:20px;gap:9px}}
+@media(hover:none){.show-card .overlay{max-width:min(300px,76%)}}
+
+/* kartu 1 FUNDRAISING: cincin konsentris + hati di tengah */
+.sc1 .art{right:-12%;top:-14%;width:92%}
+.sc1 .art::before{inset:24%;border:none;border-radius:0;
+  clip-path:polygon(50% 92%,14% 56%,5% 34%,13% 15%,32% 8%,50% 24%,68% 8%,87% 15%,95% 34%,86% 56%);
+  background:linear-gradient(160deg,#fff 0%,#fbcfe8 34%,#f472b6 68%,#c026d3 100%);
+  box-shadow:none;filter:drop-shadow(0 14px 34px rgba(240,171,252,.65))}
+.sc1 .art::after{inset:44%;background:#fff;box-shadow:0 0 30px 12px rgba(255,255,255,.85)}
+/* kartu 2 MARKETING: gelombang busur + kurva naik berujung titik */
+.sc2 .art{right:-26%;top:2%;bottom:auto;width:118%;aspect-ratio:1.55;border:none;border-radius:50%;
+  box-shadow:none;transform:rotate(-14deg);
+  background:repeating-radial-gradient(ellipse 90% 90% at 50% 118%,
+    transparent 0 30px,rgba(255,255,255,.38) 30px 32px,transparent 32px 58px)}
+.sc2 .art::before{inset:auto;left:8%;bottom:16%;width:76%;height:58%;border:none;border-radius:0;
+  clip-path:polygon(0 88%,26% 70%,44% 78%,70% 34%,100% 0,100% 13%,72% 48%,46% 90%,28% 82%,0 100%);
+  background:linear-gradient(90deg,#fbcfe8,#fff 55%,#fdf4ff);
+  filter:drop-shadow(0 10px 26px rgba(240,171,252,.7))}
+.sc2 .art::after{inset:auto;right:9%;top:12%;width:15%;aspect-ratio:1;border-radius:50%;
+  background:#fff;box-shadow:0 0 34px 14px rgba(240,171,252,.9)}
+/* kartu 3 WEBSITE: jendela browser abstrak bergrid */
+.sc3 .art{right:4%;top:7%;bottom:auto;width:80%;aspect-ratio:1.28;border-radius:18px;
+  border:1.5px solid rgba(255,255,255,.65);transform:rotate(-4deg);
+  box-shadow:0 30px 60px -18px rgba(10,4,32,.75),inset 0 0 0 1px rgba(255,255,255,.12);
+  background:
+   linear-gradient(180deg,rgba(255,255,255,.34) 0 13%,transparent 13%),
+   repeating-linear-gradient(90deg,rgba(196,181,253,.30) 0 1.5px,transparent 1.5px 15.5%),
+   repeating-linear-gradient(0deg,rgba(196,181,253,.24) 0 1.5px,transparent 1.5px 19%),
+   linear-gradient(155deg,rgba(124,58,237,.55),rgba(22,10,46,.72))}
+.sc3 .art::before{inset:auto;left:5%;top:4.2%;width:34%;height:5.5%;border:none;border-radius:999px;
+  background:radial-gradient(circle at 12% 50%,#f9a8d4 0 26%,transparent 30%),
+   radial-gradient(circle at 50% 50%,#fde68a 0 26%,transparent 30%),
+   radial-gradient(circle at 88% 50%,#a7f3d0 0 26%,transparent 30%);box-shadow:none}
+.sc3 .art::after{inset:auto;left:8%;top:24%;width:56%;height:52%;border-radius:10px;
+  background:linear-gradient(140deg,rgba(240,171,252,.95),rgba(168,85,247,.85) 60%,rgba(109,40,201,.9));
+  box-shadow:0 16px 38px -10px rgba(217,70,239,.75)}
+/* kartu 4 PELATIHAN: tangga naik + panah */
+.sc4 .art{right:-4%;top:4%;bottom:auto;width:94%;aspect-ratio:1.05;border:none;border-radius:0;
+  box-shadow:none;background:none}
+.sc4 .art::before{inset:auto;left:4%;bottom:8%;width:88%;height:76%;border:none;border-radius:0;
+  clip-path:polygon(0 100%,0 78%,24% 78%,24% 56%,48% 56%,48% 34%,72% 34%,72% 12%,100% 12%,100% 100%);
+  background:linear-gradient(115deg,rgba(233,213,255,.92),rgba(217,70,239,.88) 55%,rgba(124,58,237,.95));
+  filter:drop-shadow(0 18px 34px rgba(192,38,211,.55))}
+.sc4 .art::after{inset:auto;right:2%;top:0;width:30%;aspect-ratio:1;border-radius:0;
+  clip-path:polygon(18% 100%,62% 44%,44% 44%,100% 0,96% 62%,76% 38%,34% 88%);
+  background:linear-gradient(140deg,#fff,#fbcfe8);
+  box-shadow:none;filter:drop-shadow(0 10px 24px rgba(255,255,255,.55))}
+
+/* glow editorial: latar lavender sedikit lebih dalam agar inti
+   putih-pink screen terbaca; fluid di atas latar, di bawah teks */
+.editorial::before{background:linear-gradient(180deg,#dccdf5 0%,#e4d8f8 420px,#eadffb 100%)}
+#fluidGlow{mix-blend-mode:screen;z-index:1}
+.cursor-glow{width:540px;height:540px;z-index:1;mix-blend-mode:screen}
+.cursor-glow i{filter:blur(16px);
+  background:radial-gradient(circle,rgba(255,255,255,.98) 0%,rgba(253,224,246,.88) 26%,
+   rgba(240,171,252,.58) 48%,rgba(216,180,254,.30) 68%,rgba(216,180,254,0) 80%)}
+
+/* glitch halus: fringing tipis, headline masuk indigo pekat */
+.chapter.glitching h1,.chapter.glitching h2.display{
+  text-shadow:2px 0 rgba(255,45,85,.38),-2px 0 rgba(0,229,255,.38),0 2px 30px rgba(246,242,255,.75);
+  transform:translateX(1.5px) skewX(-.4deg)}
+#scene.glitch{animation:glitchShiftV11 .34s steps(2,end) both}
+@keyframes glitchShiftV11{
+  0%{transform:translate(0);filter:none}
+  30%{transform:translate(-3px,1px) skewX(-.6deg);filter:hue-rotate(14deg) saturate(1.25)}
+  65%{transform:translate(2.5px,-1px) skewX(.5deg);filter:hue-rotate(-12deg) saturate(1.15)}
+  100%{transform:translate(0);filter:none}}
+.chapter h1,.chapter h2.display{color:#1e1033}
+.chapter.in .reveal-line>span{animation-duration:.62s;animation-name:lineUpV11}
+@keyframes lineUpV11{from{transform:translateY(36%);opacity:.94}to{transform:translateY(0);opacity:1}}
+
+/* gerbang suara: aman di viewport pendek/kecil, tidak terpotong */
+#preloader{height:100svh;box-sizing:border-box;overflow:hidden;
+  padding:max(18px,env(safe-area-inset-top)) clamp(18px,5vw,64px)
+          max(18px,env(safe-area-inset-bottom))}
+#preloader .bottom-row{min-height:0}
+#gate{max-height:48svh;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
+@media(max-height:760px){
+  #preloader .word{font-size:clamp(54px,13vw,128px)}
+  #gate .gate-tag{font-size:clamp(24px,4vw,40px);margin-bottom:12px}
+  #loadPct{font-size:clamp(40px,7vw,76px)}
+  #preloader{gap:10px}
+}
+@media(max-height:560px){
+  #preloader .word{font-size:clamp(42px,10vw,84px)}
+  #gate .gate-tag{font-size:clamp(20px,3.4vw,30px);margin-bottom:8px}
+  #gate{max-height:44svh}
+  #loadPct{font-size:clamp(32px,6vw,56px)}
+}
+@media(max-width:560px){
+  #preloader .bottom-row{align-items:flex-end;gap:14px}
+  #gate{max-width:100%}
+}
 </style>
 <noscript><style>#preloader{display:none}body.locked{overflow:auto}.reveal-line>span{transform:none}.reveal-up{opacity:1;transform:none}</style></noscript>
 </head>
@@ -914,16 +1017,16 @@ body.no-motion .chapter.in .reveal-line>span{animation:none}
       </div>
       <div class="showcase">
         <a class="show-card sc1 reveal-up" href="#produk"><div class="bg"><span class="art" aria-hidden="true"></span></div>
-          <p class="tags">Fundraising — Strategi — Campaign</p><h3>Paket Fundraising</h3>
+          <div class="card-foot"><p class="tags">Fundraising — Strategi — Campaign</p><h3>Paket Fundraising</h3></div>
           <div class="overlay">2026 — Fundraising — Strategi<br>Mulai Rp2.500.000 / Starter · Pro · Enterprise</div></a>
         <a class="show-card sc2 reveal-up" href="#produk"><div class="bg"><span class="art" aria-hidden="true"></span></div>
-          <p class="tags">Marketing — Social Media — Konten</p><h3>Social Media Management</h3>
+          <div class="card-foot"><p class="tags">Marketing — Social Media — Konten</p><h3>Social Media Management</h3></div>
           <div class="overlay">2026 — Marketing — Social Media<br>Mulai Rp1.500.000 / Basic · Pro</div></a>
         <a class="show-card sc3 reveal-up" href="#produk"><div class="bg"><span class="art" aria-hidden="true"></span></div>
-          <p class="tags">IT — Website — Aplikasi</p><h3>Website Company Profile</h3>
+          <div class="card-foot"><p class="tags">IT — Website — Aplikasi</p><h3>Website Company Profile</h3></div>
           <div class="overlay">2026 — IT — Website<br>Rp3.000.000 / E-Commerce &amp; Mobile App tersedia</div></a>
         <a class="show-card sc4 reveal-up" href="#produk"><div class="bg"><span class="art" aria-hidden="true"></span></div>
-          <p class="tags">Pelatihan — Fundraising — Marketing</p><h3>Pelatihan Digital</h3>
+          <div class="card-foot"><p class="tags">Pelatihan — Fundraising — Marketing</p><h3>Pelatihan Digital</h3></div>
           <div class="overlay">2026 — Pelatihan — Digital<br>Rp750.000 / Fundraising · Marketing</div></a>
       </div>
     </section>
@@ -1310,7 +1413,7 @@ function shapePoint(kind){
   if(kind===0){ /* blob organik: permukaan bergelombang, inti rapat */
     var wob=1+0.15*Math.sin(d[0]*4.1+d[1]*3.3)+0.11*Math.cos(d[2]*5.2-d[1]*2.7)
              +0.07*Math.sin((d[0]+d[2])*7.3);
-    var r=1.52*(0.80+0.26*rng())*wob;
+    var r=1.52*(0.87+0.17*rng())*wob;
     x=d[0]*r;z=d[2]*r;y=d[1]*r*1.14+Math.max(0,d[1])*0.12;
   }else if(kind===1){ /* kubus permukaan */
     var f=Math.floor(rng()*6),a=rng()*2-1,b=rng()*2-1,s=1.22;
@@ -1320,7 +1423,7 @@ function shapePoint(kind){
     var j=0.92+0.16*rng();x*=j;y*=j;z*=j;
   }else if(kind===2){ /* bola blob rapat */
     var wob2=1+0.10*Math.sin(d[1]*5.1+d[2]*3.7)+0.08*Math.cos(d[0]*6.3-d[1]*2.9);
-    var r2=1.70*(0.84+0.22*rng())*wob2;x=d[0]*r2;y=d[1]*r2;z=d[2]*r2;
+    var r2=1.70*(0.89+0.15*rng())*wob2;x=d[0]*r2;y=d[1]*r2;z=d[2]*r2;
   }else if(kind===3){ /* hati parametrik */
     var t=rng()*Math.PI*2,fill=Math.sqrt(rng());
     var hx=16*Math.pow(Math.sin(t),3);
@@ -1385,7 +1488,7 @@ var pMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,
    " vec3 dm=wp.xyz-uMouse;float d2=dot(dm,dm);",
    " wp.xyz+=normalize(dm+vec3(0.001))*exp(-d2*0.55)*0.85;",
    " vec4 mv=viewMatrix*wp;",
-   " gl_PointSize=(1.65+aSeed*2.05)*uPx*(10.0/max(1.0,-mv.z));",
+   " gl_PointSize=(1.9+aSeed*2.3)*uPx*(10.0/max(1.0,-mv.z));",
    " vRad=aRad;vSeed=aSeed;",
    " gl_Position=projectionMatrix*mv;}"].join("\n"),
   fragmentShader:[
@@ -1651,11 +1754,15 @@ var lookCurve=new THREE.CatmullRomCurve3([
   new THREE.Vector3(0,2.3,-4)],false,"centripetal");
 var cloudX=[1.7,-1.7,1.7,-1.7,0];
 function lerpArr(arr,p){
+  /* Catmull-Rom 1D: kecepatan kontinu antar bab (smoothstep lama
+     berhenti di tiap batas bab sehingga terasa jumpy) */
   var f=p*(arr.length-1),i=Math.min(Math.floor(f),arr.length-2),t=f-i;
-  t=t*t*(3-2*t);return arr[i]*(1-t)+arr[i+1]*t;
+  var p0=arr[Math.max(i-1,0)],p1=arr[i],p2=arr[i+1],
+      p3=arr[Math.min(i+2,arr.length-1)],t2=t*t,t3=t2*t;
+  return 0.5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t2+(-p0+3*p1-3*p2+p3)*t3);
 }
 
-var smoothP=0,lastT=performance.now(),mxS=0,myS=0;
+var smoothP=0,smoothV=0,lastT=performance.now(),mxS=0,myS=0;
 var rayPlane=new THREE.Plane(new THREE.Vector3(0,1,0),0);
 var raycaster=new THREE.Raycaster(),hitP=new THREE.Vector3(),ndc=new THREE.Vector2();
 function resize(){
@@ -1671,12 +1778,18 @@ function frame(now){
   var dt=Math.min((now-lastT)/1000,0.05);lastT=now;
   var t=now/1000;
   var target=heroProgress();
-  /* inersia berat: morph/kamera tertinggal lalu mengendap */
-  smoothP+=(target-smoothP)*(reduced?1:1-Math.exp(-dt*1.55));
+  /* spring kritis teredam: kamera/morph meluncur kontinu, tanpa
+     sentakan saat target scroll berubah arah/kecepatan */
+  if(reduced){smoothP=target;smoothV=0;}
+  else{var omega=2.35;
+    smoothV+=((target-smoothP)*omega*omega-2*omega*smoothV)*dt;
+    smoothP+=smoothV*dt;
+    if(smoothP<-0.02){smoothP=-0.02;smoothV=Math.max(smoothV,0);}
+    if(smoothP>1.02){smoothP=1.02;smoothV=Math.min(smoothV,0);}}
   var revealP=window.__revealP||0;
   var p=smoothP;
   /* posisi kamera spline + parallax kursor */
-  mxS+=(mouse.tx-mxS)*0.045;myS+=(mouse.ty-myS)*0.045;
+  var mk=1-Math.exp(-dt*3.4);mxS+=(mouse.tx-mxS)*mk;myS+=(mouse.ty-myS)*mk;
   var camPos=camCurve.getPoint(p),look=lookCurve.getPoint(p);
   if(revealP>0.01){ /* footer reveal: kamera kembali ke danau */
     var fp=new THREE.Vector3(0,1.55,8.4),fl=new THREE.Vector3(0,2.3,-5);
@@ -1869,7 +1982,7 @@ var gradProg=program("precision highp float;varying vec2 vUv;varying vec2 vL;var
 var displayProg=program("precision highp float;varying vec2 vUv;uniform sampler2D uDye;"+
  "void main(){vec3 c=texture2D(uDye,vUv).rgb;"+
  "float a=clamp(max(c.r,max(c.g,c.b)),0.0,1.0);"+
- "gl_FragColor=vec4(c*1.18,clamp(a*1.4,0.0,1.0)*0.98);}");
+ "gl_FragColor=vec4(min(c*1.35,vec3(1.0)),1.0);}");
 if(!clearProg||!splatProg||!advectProg||!divProg||!pressureProg||!gradProg||!displayProg)return;
 window.__fluidOK=true;
 
@@ -1894,15 +2007,16 @@ function splat(x,y,dx,dy){
   gl.uniform1i(splatProg.u.uTarget,velocity.read.attach(0));
   gl.uniform1f(splatProg.u.uAspect,aspect);
   gl.uniform2f(splatProg.u.uPoint,x,y);
-  gl.uniform3f(splatProg.u.uColor,dx*5400,dy*5400,0);
-  gl.uniform1f(splatProg.u.uRadius,0.00095);
+  gl.uniform3f(splatProg.u.uColor,dx*6200,dy*6200,0);
+  gl.uniform1f(splatProg.u.uRadius,0.0022);
   gl.uniform2f(splatProg.u.uTexel,velocity.texelX,velocity.texelY);
   blit(splatProg,velocity.write);velocity.swap();
   gl.uniform1i(splatProg.u.uTarget,dye.read.attach(0));
-  /* dye ungu-pink pekat, intensitas naik mengikuti kecepatan kursor */
+  /* dye putih-pink kuat (screen di lavender): inti terang, tepi pink;
+     intensitas naik mengikuti kecepatan, radius ~45% lebar viewport */
   var spd=Math.min(1,Math.hypot(dx,dy)*26);
-  gl.uniform3f(splatProg.u.uColor,0.44+0.38*spd,0.10+0.10*spd,0.64+0.34*spd);
-  gl.uniform1f(splatProg.u.uRadius,0.0034);
+  gl.uniform3f(splatProg.u.uColor,0.78+0.30*spd,0.52+0.30*spd,0.82+0.26*spd);
+  gl.uniform1f(splatProg.u.uRadius,0.0115);
   gl.uniform2f(splatProg.u.uTexel,dye.texelX,dye.texelY);
   blit(splatProg,dye.write);dye.swap();
 }
@@ -1920,7 +2034,7 @@ function step(dt){
   gl.uniform2f(advectProg.u.uTexel,velocity.texelX,velocity.texelY);
   gl.uniform1i(advectProg.u.uVelocity,velocity.read.attach(0));
   gl.uniform1i(advectProg.u.uSource,dye.read.attach(1));
-  gl.uniform1f(advectProg.u.uDissipation,1.15);
+  gl.uniform1f(advectProg.u.uDissipation,0.92);
   blit(advectProg,dye.write);dye.swap();
   /* divergence */
   gl.useProgram(divProg.p);
@@ -2051,7 +2165,7 @@ function frame(now){
     g.style.opacity=((inEditorial&&!window.__fluidOK)?glowEnergy:0).toFixed(3);
     blobs[gi].forEach(function(b,bi){
       var tp=trail[bi],sc=(1-bi*0.13);
-      b.style.transform="translate("+(tp.x-190)+"px,"+(tp.y-190)+"px) rotate("+ang+"rad) scale("+(stretch*sc)+","+sc+")";
+      b.style.transform="translate("+(tp.x-270)+"px,"+(tp.y-270)+"px) rotate("+ang+"rad) scale("+(stretch*sc)+","+sc+")";
       b.style.opacity=(glowEnergy*(1-bi*0.2)).toFixed(3);
     });
   });
@@ -2087,9 +2201,9 @@ function frame(now){
     if(r.bottom<-80||r.top>innerHeight+80)return;
     var rel=(r.top+r.height/2-midY)/innerHeight;
     var py=rel*(i%2?34:-26);
-    card.style.transform="translateY("+py.toFixed(1)+"px) skewX("+(glitchAmt*(i%2?1.4:-1.4)).toFixed(2)+"deg)";
+    card.style.transform="translateY("+py.toFixed(1)+"px) skewX("+(glitchAmt*(i%2?0.7:-0.7)).toFixed(2)+"deg)";
     card.style.filter=glitchAmt>0.08?
-      "saturate("+(1+glitchAmt*0.9)+") hue-rotate("+(glitchAmt*22)+"deg) contrast("+(1+glitchAmt*0.18)+")":"";
+      "saturate("+(1+glitchAmt*0.45)+") hue-rotate("+(glitchAmt*10)+"deg) contrast("+(1+glitchAmt*0.09)+")":"";
   });
   /* footer reveal pinned: adegan naik mengikuti scroll */
   if(nextReveal){
